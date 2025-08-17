@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-s-5y&vsa65)t)9)1age_k8br7@&_z^@4bgt&=t+dj37tgqez3y
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['.herokuapp.com',  'localhost', '127.0.0.1']
 
 
 # Application definition
