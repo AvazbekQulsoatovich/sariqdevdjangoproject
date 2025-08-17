@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Yangiliklar</title>
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="{% url 'home' %}">Home</a> nimadur
+        </h1>
+    </header>
+
+    {% if user.is_authenticated %}
+        <p>Salom {{ user.username }}, saytga xush kelibsan</p>
+    <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Chiqish</button>
+</form>
+
+    {% else %}
+        <p><a href="{% url 'login' %}">Saytga kirish</a></p>
+        <p><a href="{% url 'signup' %}">Ro'yhatdan o'tish</a></p>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <h2><a href="{% url 'post_new' %}">Yangi post qo'shish</a></h2>
+        <p>&copy; 2025 Yangiliklar sayti</p>
+    </footer>
+</body>
+</html>
